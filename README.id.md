@@ -58,17 +58,16 @@ di editor pada saat bersamaan.
 
 ### Sudah diuji di game
 
-Hasil edit ini sudah dimuat dan dimainkan di versi 1.40b23: data pemain, teknologi, leader, koloni,
-bangunan, planet, kapal, modifikasi senjata, rancangan kapal, tambah, hapus, dan pindah planet, serta
-data sistem termasuk Lost hero.
+Hasil edit ini sudah dimuat dan dimainkan di versi 1.40b23:
 
-Yang ini bisa diedit tetapi belum dipastikan di game:
+- data pemain (termasuk tarif pajak), teknologi, dan leader
+- koloni dan bangunan, termasuk Artemis System Net dan Warp Interdictor
+- planet, termasuk kekayaan khususnya, serta tambah, hapus, dan pindah planet
+- data sistem, termasuk Lost hero dan Splinter colony
+- kapal, kru sampai Ultra-Elite, modifikasi senjata, dan rancangan kapal
 
-- Artemis System Net dan Warp Interdictor (hanya tersedia untuk pemain pertama di daftar)
-- Splinter colony
-- kru Elite dan Ultra-Elite
-- tarif pajak
-- mengganti kekayaan khusus planet, termasuk Orion
+Artemis System Net dan Warp Interdictor hanya bisa diubah untuk pemain pertama di daftar. Leader dengan
+lebih dari 5 skill belum diuji; leader bawaan game tidak pernah punya lebih dari itu.
 
 Biaya rancangan yang dihitung bisa sedikit berbeda dari layar rancangan di game. Satu kapal
 Battleship tertulis 1542 BC di editor dan 1556 BC di game.

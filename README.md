@@ -58,17 +58,16 @@ Do not keep the same save open in the game and in the editor at the same time.
 
 ### Tested in the game
 
-These edits were loaded and played in 1.40b23: player data, technologies, leaders, colonies,
-buildings, planets, ships, weapon modifications, ship designs, adding, deleting and moving planets,
-and system data, including Lost hero.
+These edits were loaded and played in 1.40b23:
 
-These can be edited but have not been confirmed in the game yet:
+- player data (including the tax rate), technologies and leaders
+- colonies and buildings, including Artemis System Net and Warp Interdictor
+- planets, including their specials, and adding, deleting and moving planets
+- system data, including Lost hero and Splinter colony
+- ships, crews up to Ultra-Elite, weapon modifications and ship designs
 
-- Artemis System Net and Warp Interdictor (only available for the first player in the list)
-- Splinter colony
-- Elite and Ultra-Elite crews
-- tax rate
-- changing the special of a planet, including Orion
+Artemis System Net and Warp Interdictor can only be changed for the first player in the list. Leaders
+with more than 5 skills have not been tested; the game's own leaders never have more.
 
 The calculated cost of a design can differ slightly from the design screen in the game. One
 battleship showed 1542 BC in the editor and 1556 BC in the game.
