@@ -10,6 +10,7 @@ from tkinter import filedialog, messagebox, ttk
 import i18n
 import moo2_save as m
 from i18n import N_, tr
+from map_tab import MapTab
 from planet_tabs import PlanetTab, SystemTab
 from widgets import HINT_COLOR, NumberField, make_list
 from world_tabs import ColonyTab, DesignTab, ShipTab
@@ -381,9 +382,12 @@ class App(tk.Tk):
         self.tabs.add(self.tech_tab, text=tr("Teknologi"))
         self.tabs.add(self.leader_tab, text=tr("Leader"))
         self.world_tabs = [tab(self.tabs, self) for tab in
-                           (ColonyTab, PlanetTab, SystemTab, DesignTab, ShipTab)]
+                           (ColonyTab, PlanetTab, SystemTab, MapTab, DesignTab, ShipTab)]
         for tab in self.world_tabs:
             self.tabs.add(tab, text=tr(tab.title))
+        # Peta tampil pertama, tetapi diisi setelah tab Sistem karena menandai pilihannya
+        self.tabs.insert(0, self.record_tab("Peta"))
+        self.tabs.select(0)
         self.tabs.bind("<<NotebookTabChanged>>", lambda _: self._tab_opened())
         self.hint = ttk.Label(self, anchor="center",
                               text=tr("Klik Buka lalu pilih file SAVE*.GAM."))
@@ -452,12 +456,15 @@ class App(tk.Tk):
             tab.load()
         self.refresh_state()
 
+    def record_tab(self, title):
+        return next(tab for tab in self.world_tabs if tab.title == title)
+
     def open_record(self, title, record, owner=None):
         """Buka tab lain dengan baris ini terpilih. Koloni ikut mengganti pemain."""
         if owner not in (None, self.player_index):
             self.player_box.current(owner)
             self._show_player()
-        tab = next(tab for tab in self.world_tabs if tab.title == title)
+        tab = self.record_tab(title)
         tab.reveal(record)
         self.tabs.select(tab)
 

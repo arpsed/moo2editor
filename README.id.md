@@ -5,6 +5,8 @@ Tkinter. Tidak ada yang perlu dipasang selain Python.
 
 [Read in English](README.md)
 
+![Tab Peta](docs/map-tab.png)
+
 ![Tab Sistem](docs/system-tab.png)
 
 ![Tab Rancangan](docs/design-tab.png)
@@ -13,6 +15,7 @@ Tkinter. Tidak ada yang perlu dipasang selain Python.
 
 | Tab | Isi |
 | --- | --- |
+| Peta | Semua sistem dengan warna dan ukurannya, serta worm hole; tunjuk sebuah sistem untuk melihat namanya, klik untuk mengeditnya |
 | Pemain | Uang, freighter, progres riset, tarif pajak, sifat ras |
 | Teknologi | Menambah teknologi |
 | Leader | Experience, skill, perekrutan |
@@ -100,7 +103,7 @@ python -m unittest
 | --- | --- |
 | `moo2_save.py` | Membaca, memeriksa, dan menulis format save |
 | `ship_rules.py`, `design_advisor.py` | Ruang dan biaya kapal, saran rancangan |
-| `moo2_editor.py`, `planet_tabs.py`, `world_tabs.py`, `widgets.py` | Jendela program |
+| `moo2_editor.py`, `planet_tabs.py`, `map_tab.py`, `world_tabs.py`, `widgets.py` | Jendela program |
 | `i18n.py`, `translations.py`, `locale/` | Bahasa |
 | `test_data/` | File save untuk tes |
 

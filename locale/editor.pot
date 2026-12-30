@@ -27,6 +27,14 @@ msgstr ""
 msgid "Bahasa Indonesia"
 msgstr ""
 
+#: map_tab.py
+msgid "Peta"
+msgstr ""
+
+#: map_tab.py
+msgid "Klik sebuah sistem untuk mengeditnya. Garis putus-putus adalah worm hole. Lingkaran menandai sistem yang terpilih di tab Sistem."
+msgstr ""
+
 #: moo2_editor.py
 msgid "Sumber daya"
 msgstr ""

@@ -27,6 +27,14 @@ msgstr "This player does not know the weapons for '{style}' yet"
 msgid "Bahasa Indonesia"
 msgstr "English"
 
+#: map_tab.py
+msgid "Peta"
+msgstr "Map"
+
+#: map_tab.py
+msgid "Klik sebuah sistem untuk mengeditnya. Garis putus-putus adalah worm hole. Lingkaran menandai sistem yang terpilih di tab Sistem."
+msgstr "Click a system to edit it. Dashed lines are worm holes. The circle marks the system selected in the System tab."
+
 #: moo2_editor.py
 msgid "Sumber daya"
 msgstr "Resources"

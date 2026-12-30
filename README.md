@@ -5,6 +5,8 @@ Tkinter. It needs nothing besides Python itself.
 
 [Baca dalam bahasa Indonesia](README.id.md)
 
+![Map tab](docs/map-tab.png)
+
 ![System tab](docs/system-tab.png)
 
 ![Design tab](docs/design-tab.png)
@@ -13,6 +15,7 @@ Tkinter. It needs nothing besides Python itself.
 
 | Tab | Contents |
 | --- | --- |
+| Map | All systems with their color and size, and worm holes; point at a system to see its name, click it to edit it |
 | Player | Money, freighters, research progress, tax rate, race traits |
 | Technology | Add technologies |
 | Leader | Experience, skills, recruiting |
@@ -101,7 +104,7 @@ python -m unittest
 | --- | --- |
 | `moo2_save.py` | Reads, checks and writes the save format |
 | `ship_rules.py`, `design_advisor.py` | Ship space and cost, suggested designs |
-| `moo2_editor.py`, `planet_tabs.py`, `world_tabs.py`, `widgets.py` | The window |
+| `moo2_editor.py`, `planet_tabs.py`, `map_tab.py`, `world_tabs.py`, `widgets.py` | The window |
 | `i18n.py`, `translations.py`, `locale/` | Languages |
 | `test_data/` | Save files used by the tests |
 
