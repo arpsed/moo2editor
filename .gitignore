@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+# Pilihan bahasa dan folder terakhir di komputer ini
+settings.json
+
+# Save game pribadi dan backup buatan editor. Hanya save untuk tes yang ikut.
+*.GAM
+!test_data/*.GAM
+*.bak
+*.tmp

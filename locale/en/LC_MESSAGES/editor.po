@@ -1,0 +1,1165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: MOO2 Save Editor\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design_advisor.py
+msgid "Serbaguna: beam, missile, dan bom"
+msgstr "All-round: beams, missiles and bombs"
+
+#: design_advisor.py
+msgid "Fokus beam"
+msgstr "Beam focus"
+
+#: design_advisor.py
+msgid "Fokus missile dan torpedo"
+msgstr "Missile and torpedo focus"
+
+#: design_advisor.py
+#, python-brace-format
+msgid "Pemain ini belum menguasai senjata untuk '{style}'"
+msgstr "This player does not know the weapons for '{style}' yet"
+
+#: i18n.py
+msgid "Bahasa Indonesia"
+msgstr "English"
+
+#: moo2_editor.py
+msgid "Sumber daya"
+msgstr "Resources"
+
+#: moo2_editor.py
+msgid "Uang (BC)"
+msgstr "Money (BC)"
+
+#: moo2_editor.py
+msgid "Jumlah freighter"
+msgstr "Freighters"
+
+#: moo2_editor.py
+msgid "Progres riset (RP)"
+msgstr "Research progress (RP)"
+
+#: moo2_editor.py moo2_save.py
+msgid "Tarif pajak"
+msgstr "Tax rate"
+
+#: moo2_editor.py
+msgid "Sifat ras"
+msgstr "Race traits"
+
+#: moo2_editor.py planet_tabs.py
+msgid "Cari"
+msgstr "Search"
+
+#: moo2_editor.py
+msgid "Hanya yang belum dikuasai"
+msgstr "Only unknown"
+
+#: moo2_editor.py
+msgid "Batalkan tambahan"
+msgstr "Undo additions"
+
+#: moo2_editor.py
+msgid "Kuasai semua yang tampil"
+msgstr "Learn all shown"
+
+#: moo2_editor.py
+msgid "Teknologi"
+msgstr "Technology"
+
+#: moo2_editor.py
+msgid "Status"
+msgstr "Status"
+
+#: moo2_editor.py
+msgid "Dikuasai"
+msgstr "Known"
+
+#: moo2_editor.py
+msgid "Ditambahkan"
+msgstr "Added"
+
+#: moo2_editor.py
+msgid "Belum (klik dua kali untuk menambah)"
+msgstr "Unknown (double-click to add)"
+
+#: moo2_editor.py
+#, python-brace-format
+msgid "{known} dari {total} teknologi dikuasai"
+msgstr "{known} of {total} technologies known"
+
+#: moo2_editor.py planet_tabs.py world_tabs.py
+msgid "Nama"
+msgstr "Name"
+
+#: moo2_editor.py
+msgid "Gelar"
+msgstr "Title"
+
+#: moo2_editor.py planet_tabs.py
+msgid "Tipe"
+msgstr "Type"
+
+#: moo2_editor.py
+msgid "Level"
+msgstr "Level"
+
+#: moo2_editor.py
+msgid "Pemain"
+msgstr "Player"
+
+#: moo2_editor.py moo2_save.py
+msgid "Experience"
+msgstr "Experience"
+
+#: moo2_editor.py
+msgid "Skill umum"
+msgstr "Common skills"
+
+#: moo2_editor.py
+msgid "Skill khusus"
+msgstr "Special skills"
+
+#: moo2_editor.py
+msgid "Leader bawaan punya paling banyak 5 skill. Lebih dari itu belum diuji di dalam game."
+msgstr "The game's own leaders have at most 5 skills. More than that has not been tested in the game."
+
+#: moo2_editor.py
+msgid "Rekrut"
+msgstr "Recruit"
+
+#: moo2_editor.py
+msgid "Batalkan perubahan leader ini"
+msgstr "Undo changes to this leader"
+
+#: moo2_editor.py world_tabs.py
+msgid "Koloni"
+msgstr "Colony"
+
+#: moo2_editor.py world_tabs.py
+msgid "Kapal"
+msgstr "Ship"
+
+#: moo2_editor.py
+#, python-brace-format
+msgid "Membawa teknologi: {techs}"
+msgstr "Brings technologies: {techs}"
+
+#: moo2_editor.py
+#, python-brace-format
+msgid "Rekrut untuk {player}"
+msgstr "Recruit for {player}"
+
+#: moo2_editor.py
+msgid "Buka..."
+msgstr "Open..."
+
+#: moo2_editor.py
+msgid "Simpan"
+msgstr "Save"
+
+#: moo2_editor.py
+msgid "Bahasa / Language"
+msgstr "Bahasa / Language"
+
+#: moo2_editor.py
+msgid "Leader"
+msgstr "Leader"
+
+#: moo2_editor.py
+msgid "Klik Buka lalu pilih file SAVE*.GAM."
+msgstr "Click Open and choose a SAVE*.GAM file."
+
+#: moo2_editor.py
+msgid "Buka save MOO2"
+msgstr "Open MOO2 save"
+
+#: moo2_editor.py
+msgid "Save MOO2"
+msgstr "MOO2 save"
+
+#: moo2_editor.py
+msgid "Semua file"
+msgstr "All files"
+
+#: moo2_editor.py
+msgid "File tidak bisa dibuka."
+msgstr "The file cannot be opened."
+
+#: moo2_editor.py
+#, python-brace-format
+msgid "{file}: {title}, stardate {stardate}, peta {map}"
+msgstr "{file}: {title}, stardate {stardate}, {map} map"
+
+#: moo2_editor.py
+msgid "Ada perubahan yang belum disimpan."
+msgstr "There are unsaved changes."
+
+#: moo2_editor.py
+msgid "Perbaiki dulu isian ini:"
+msgstr "Please correct these fields first:"
+
+#: moo2_editor.py
+#, python-brace-format
+msgid "... dan {count} perubahan lain"
+msgstr "... and {count} more changes"
+
+#: moo2_editor.py
+msgid "Simpan perubahan ini? Backup dibuat otomatis."
+msgstr "Save these changes? A backup is made automatically."
+
+#: moo2_editor.py
+msgid ""
+"File ini sudah berubah sejak dibuka, mungkin karena game menyimpan lagi.\n"
+"\n"
+"Timpa dengan hasil edit? Versi terbaru tetap disimpan sebagai backup."
+msgstr ""
+"This file has changed since it was opened, perhaps because the game saved again.\n"
+"\n"
+"Overwrite it with your edits? The newer version is still kept as a backup."
+
+#: moo2_editor.py
+msgid "Gagal menyimpan."
+msgstr "Saving failed."
+
+#: moo2_editor.py
+#, python-brace-format
+msgid "Tersimpan. Backup: {path}"
+msgstr "Saved. Backup: {path}"
+
+#: moo2_editor.py
+msgid "Buang perubahan yang belum disimpan?"
+msgstr "Discard the unsaved changes?"
+
+#: moo2_save.py
+msgid "Pemerintahan"
+msgstr "Government"
+
+#: moo2_save.py
+msgid "Biru"
+msgstr "Blue"
+
+#: moo2_save.py
+msgid "Putih"
+msgstr "White"
+
+#: moo2_save.py
+msgid "Kuning"
+msgstr "Yellow"
+
+#: moo2_save.py
+msgid "Jingga"
+msgstr "Orange"
+
+#: moo2_save.py
+msgid "Merah"
+msgstr "Red"
+
+#: moo2_save.py
+msgid "Cokelat"
+msgstr "Brown"
+
+#: moo2_save.py
+msgid "Besar"
+msgstr "Large"
+
+#: moo2_save.py
+msgid "Sedang"
+msgstr "Medium"
+
+#: moo2_save.py
+msgid "Kecil"
+msgstr "Small"
+
+#: moo2_save.py
+msgid "Di orbit"
+msgstr "In orbit"
+
+#: moo2_save.py
+msgid "Dalam perjalanan"
+msgstr "Travelling"
+
+#: moo2_save.py
+msgid "Meninggalkan orbit"
+msgstr "Leaving orbit"
+
+#: moo2_save.py
+msgid "Depan"
+msgstr "Forward"
+
+#: moo2_save.py
+msgid "Depan lebar"
+msgstr "Forward ext."
+
+#: moo2_save.py
+msgid "Belakang lebar"
+msgstr "Backward ext."
+
+#: moo2_save.py
+msgid "Belakang"
+msgstr "Backward"
+
+#: moo2_save.py
+msgid "Mati"
+msgstr "Dead"
+
+#: moo2_save.py
+msgid "Belum muncul"
+msgstr "Not seen yet"
+
+#: moo2_save.py
+msgid "Menganggur"
+msgstr "Idle"
+
+#: moo2_save.py
+msgid "Bertugas"
+msgstr "Working"
+
+#: moo2_save.py
+msgid "Baru dilepas"
+msgstr "Just dismissed"
+
+#: moo2_save.py
+msgid "Menawarkan diri"
+msgstr "For hire"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{label} harus antara {low} dan {high}"
+msgstr "{label} must be between {low} and {high}"
+
+#: moo2_save.py
+msgid "Nama tidak boleh kosong"
+msgstr "The name cannot be empty"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Nama maksimal {limit} huruf"
+msgstr "The name can have at most {limit} characters"
+
+#: moo2_save.py
+msgid "Pakai huruf, angka, dan tanda baca biasa"
+msgstr "Use plain letters, digits and punctuation"
+
+#: moo2_save.py
+msgid "ada"
+msgstr "yes"
+
+#: moo2_save.py
+msgid "tidak ada"
+msgstr "no"
+
+#: moo2_save.py
+msgid "BC"
+msgstr "BC"
+
+#: moo2_save.py
+msgid "Tarif pajak tidak dikenal"
+msgstr "Unknown tax rate"
+
+#: moo2_save.py
+msgid "Progres riset"
+msgstr "Research progress"
+
+#: moo2_save.py
+msgid "Freighter"
+msgstr "Freighters"
+
+#: moo2_save.py
+msgid "Sifat ini tidak bisa diubah"
+msgstr "This trait cannot be changed"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Nilai {name} tidak dikenal"
+msgstr "Unknown value for {name}"
+
+#: moo2_save.py
+msgid "Teknologi ini tidak bisa diubah"
+msgstr "This technology cannot be changed"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Khusus ({code})"
+msgstr "Special ({code})"
+
+#: moo2_save.py
+msgid "Skill tidak dikenal"
+msgstr "Unknown skill"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Sistem {name}"
+msgstr "System {name}"
+
+#: moo2_save.py
+msgid "Nama ini sudah dipakai sistem lain"
+msgstr "Another system already has this name"
+
+#: moo2_save.py planet_tabs.py world_tabs.py
+msgid "Ukuran"
+msgstr "Size"
+
+#: moo2_save.py planet_tabs.py
+msgid "Warna"
+msgstr "Color"
+
+#: moo2_save.py
+msgid "Black hole tidak bisa punya planet, worm hole, atau kapal"
+msgstr "A black hole cannot have planets, a worm hole or ships"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Terlalu dekat dengan {name}"
+msgstr "Too close to {name}"
+
+#: moo2_save.py
+msgid "Kekayaan khusus tidak dikenal"
+msgstr "Unknown special"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Belum ada planet dengan '{special}' di sistem ini. Pasang dulu di salah satu planetnya lewat tab Planet"
+msgstr "No planet in this system has '{special}' yet. Set it on one of its planets first, in the Planet tab"
+
+#: moo2_save.py
+msgid "Hanya boleh ada satu sistem 'Orion'"
+msgstr "Only one system can be 'Orion'"
+
+#: moo2_save.py
+msgid "Semua leader sudah muncul, jadi tidak ada yang bisa dijadikan Lost hero"
+msgstr "All leaders have already appeared, so none is left to be a Lost hero"
+
+#: moo2_save.py
+msgid "Pilih dulu kekayaan khusus 'Lost hero'"
+msgstr "Choose the special 'Lost hero' first"
+
+#: moo2_save.py
+msgid "Leader ini sudah muncul di permainan"
+msgstr "This leader has already appeared in the game"
+
+#: moo2_save.py
+msgid "Tujuan worm hole tidak dikenal"
+msgstr "Unknown worm hole destination"
+
+#: moo2_save.py
+msgid "Black hole tidak bisa punya worm hole"
+msgstr "A black hole cannot have a worm hole"
+
+#: moo2_save.py
+msgid "nama"
+msgstr "name"
+
+#: moo2_save.py
+msgid "posisi"
+msgstr "position"
+
+#: moo2_save.py
+msgid "ukuran"
+msgstr "size"
+
+#: moo2_save.py
+msgid "warna"
+msgstr "color"
+
+#: moo2_save.py
+msgid "kekayaan khusus"
+msgstr "special"
+
+#: moo2_save.py
+msgid "worm hole"
+msgstr "worm hole"
+
+#: moo2_save.py
+msgid "hadiah artifact"
+msgstr "artifact gift"
+
+#: moo2_save.py
+msgid "sudah diambil"
+msgstr "taken"
+
+#: moo2_save.py
+msgid "belum diambil"
+msgstr "not taken"
+
+#: moo2_save.py
+msgid "nebula"
+msgstr "nebula"
+
+#: moo2_save.py
+msgid "di dalam"
+msgstr "inside"
+
+#: moo2_save.py
+msgid "di luar"
+msgstr "outside"
+
+#: moo2_save.py
+msgid "dikunjungi"
+msgstr "visited"
+
+#: moo2_save.py
+msgid "Tipe tidak dikenal"
+msgstr "Unknown type"
+
+#: moo2_save.py
+msgid "Tipe hanya bisa diganti kalau belum ada koloni atau outpost"
+msgstr "The type can only be changed while there is no colony or outpost"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Ganti dulu kekayaan khusus '{special}'"
+msgstr "Change the special '{special}' first"
+
+#: moo2_save.py
+msgid "Hanya untuk planet, bukan asteroid atau gas giant"
+msgstr "Only for planets, not for asteroids or gas giants"
+
+#: moo2_save.py planet_tabs.py
+msgid "Gravitasi"
+msgstr "Gravity"
+
+#: moo2_save.py planet_tabs.py world_tabs.py
+msgid "Mineral"
+msgstr "Minerals"
+
+#: moo2_save.py planet_tabs.py world_tabs.py
+msgid "Iklim"
+msgstr "Climate"
+
+#: moo2_save.py
+msgid "Soil Enrichment tidak berguna di planet Toxic, Radiated, atau Barren"
+msgstr "Soil Enrichment has no effect on Toxic, Radiated or Barren planets"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Kekayaan khusus '{special}' tidak bisa dipasang di planet ini"
+msgstr "The special '{special}' cannot be set on this planet"
+
+#: moo2_save.py
+msgid "orbit"
+msgstr "orbit"
+
+#: moo2_save.py
+msgid "tipe"
+msgstr "type"
+
+#: moo2_save.py
+msgid "gravitasi"
+msgstr "gravity"
+
+#: moo2_save.py
+msgid "iklim"
+msgstr "climate"
+
+#: moo2_save.py
+msgid "mineral"
+msgstr "minerals"
+
+#: moo2_save.py
+msgid "Outpost tidak punya penduduk"
+msgstr "An outpost has no population"
+
+#: moo2_save.py world_tabs.py
+msgid "Jumlah"
+msgstr "Count"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Total penduduk harus antara 1 dan {limit}"
+msgstr "The total population must be between 1 and {limit}"
+
+#: moo2_save.py
+msgid "Android dan natives tidak bisa diganti pekerjaannya"
+msgstr "The jobs of androids and natives cannot be changed"
+
+#: moo2_save.py
+msgid "Bangunan ini tidak bisa diubah"
+msgstr "This building cannot be changed"
+
+#: moo2_save.py
+msgid "Outpost tidak bisa punya bangunan"
+msgstr "An outpost cannot have buildings"
+
+#: moo2_save.py
+msgid "Pemerintahan Unification tidak memakai Capitol"
+msgstr "A Unification government does not use a Capitol"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{name} baru bisa diubah untuk pemain pertama di daftar"
+msgstr "{name} can only be changed for the first player in the list"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Sistem ini sudah punya {name}"
+msgstr "This system already has {name}"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Sistem ini sudah punya {name} milik pemain lain"
+msgstr "This system already has {name} owned by another player"
+
+#: moo2_save.py
+msgid "petani"
+msgstr "farmers"
+
+#: moo2_save.py
+msgid "pekerja"
+msgstr "workers"
+
+#: moo2_save.py
+msgid "ilmuwan"
+msgstr "scientists"
+
+#: moo2_save.py
+msgid "Shield"
+msgstr "Shield"
+
+#: moo2_save.py
+msgid "Computer"
+msgstr "Computer"
+
+#: moo2_save.py
+msgid "Armor"
+msgstr "Armor"
+
+#: moo2_save.py world_tabs.py
+msgid "Mesin"
+msgstr "Drive"
+
+#: moo2_save.py world_tabs.py
+msgid "Kru"
+msgstr "Crew"
+
+#: moo2_save.py
+msgid "Perangkat tidak dikenal"
+msgstr "Unknown system"
+
+#: moo2_save.py
+msgid "Isi slot senjata sebelumnya dulu"
+msgstr "Fill the previous weapon slot first"
+
+#: moo2_save.py
+msgid "Senjata ini belum bisa dipasang lewat editor"
+msgstr "This weapon cannot be installed with the editor yet"
+
+#: moo2_save.py
+msgid "Pilih jenis senjata dulu"
+msgstr "Choose a weapon type first"
+
+#: moo2_save.py
+msgid "Jumlah senjata"
+msgstr "Weapon count"
+
+#: moo2_save.py
+msgid "Arah hanya bisa diganti untuk senjata beam"
+msgstr "The arc can only be changed for beam weapons"
+
+#: moo2_save.py
+msgid "Amunisi hanya bisa diganti untuk missile"
+msgstr "Ammo can only be changed for missiles"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Modifikasi ini tidak tersedia untuk {weapon}"
+msgstr "This modification is not available for {weapon}"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Senjata maksimal {limit} jenis"
+msgstr "At most {limit} types of weapon"
+
+#: moo2_save.py
+msgid "Senjata atau modifikasinya tidak dikenal"
+msgstr "Unknown weapon or weapon modification"
+
+#: moo2_save.py
+msgid "kru"
+msgstr "crew"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{level} (pengalaman tidak sesuai)"
+msgstr "{level} (experience does not match)"
+
+#: moo2_save.py
+msgid "kerusakan"
+msgstr "damage"
+
+#: moo2_save.py
+msgid "mesin"
+msgstr "drive"
+
+#: moo2_save.py
+#, python-brace-format
+msgid ", amunisi {ammo}"
+msgstr ", ammo {ammo}"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "senjata {number}"
+msgstr "weapon {number}"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Rancangan {name}"
+msgstr "Design {name}"
+
+#: moo2_save.py world_tabs.py
+msgid "Kelas"
+msgstr "Class"
+
+#: moo2_save.py
+msgid "kelas"
+msgstr "class"
+
+#: moo2_save.py
+msgid "biaya"
+msgstr "cost"
+
+#: moo2_save.py
+msgid "kecepatan tempur"
+msgstr "combat speed"
+
+#: moo2_save.py
+msgid "Ukuran file terlalu kecil untuk save MOO2."
+msgstr "The file is too small to be a MOO2 save."
+
+#: moo2_save.py
+msgid "Ini bukan save MOO2 atau versinya tidak didukung."
+msgstr "This is not a MOO2 save, or its version is not supported."
+
+#: moo2_save.py
+msgid "Isi file tidak sesuai dengan format save MOO2."
+msgstr "The contents do not match the MOO2 save format."
+
+#: moo2_save.py
+msgid "tidak dikenal"
+msgstr "unknown"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{player} (kalah)"
+msgstr "{player} (eliminated)"
+
+#: moo2_save.py
+msgid "Black hole tidak bisa punya planet"
+msgstr "A black hole cannot have planets"
+
+#: moo2_save.py
+msgid "Orbit ini sudah terisi"
+msgstr "This orbit is already taken"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Jumlah planet sudah mencapai batas {limit}"
+msgstr "The number of planets has reached the limit of {limit}"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{planet} masih punya koloni atau outpost"
+msgstr "{planet} still has a colony or outpost"
+
+#: moo2_save.py
+msgid "Planet Orion tidak bisa dihapus"
+msgstr "The planet Orion cannot be deleted"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{planet} masih menjadi ibu kota atau tujuan kapal koloni"
+msgstr "{planet} is still a capital or the destination of a colony ship"
+
+#: moo2_save.py planet_tabs.py
+msgid "Orbit"
+msgstr "Orbit"
+
+#: moo2_save.py
+msgid "Orbit ini kosong"
+msgstr "This orbit is empty"
+
+#: moo2_save.py
+msgid "Nomor planet di save ini tidak berurutan, jadi planet tidak bisa ditambah atau dihapus"
+msgstr "The planet numbers in this save are not in order, so planets cannot be added or deleted"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{name} berstatus '{status}' sehingga tidak bisa direkrut."
+msgstr "{name} has the status '{status}' and cannot be recruited."
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Pemain ini sudah punya {count} leader koloni (maksimal {limit})."
+msgstr "This player already has {count} colony leaders (at most {limit})."
+
+#: moo2_save.py
+#, python-brace-format
+msgid "Pemain ini sudah punya {count} leader kapal (maksimal {limit})."
+msgstr "This player already has {count} ship leaders (at most {limit})."
+
+#: moo2_save.py
+msgid "tidak"
+msgstr "no"
+
+#: moo2_save.py
+msgid "ya"
+msgstr "yes"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{name}: teknologi {tech}"
+msgstr "{name}: technology {tech}"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "menunggu ditemukan di {system}"
+msgstr "waiting to be found in {system}"
+
+#: moo2_save.py
+msgid "tidak lagi menunggu ditemukan"
+msgstr "no longer waiting to be found"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "direkrut oleh {player}"
+msgstr "recruited by {player}"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{planet} dihapus"
+msgstr "{planet} deleted"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{planet}: planet baru ({details})"
+msgstr "{planet}: new planet ({details})"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{count} sistem"
+msgstr "{count} systems"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{count} koloni"
+msgstr "{count} colonies"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{count} planet"
+msgstr "{count} planets"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{count} rancangan"
+msgstr "{count} designs"
+
+#: moo2_save.py
+#, python-brace-format
+msgid "{count} kapal"
+msgstr "{count} ships"
+
+#: moo2_save.py
+msgid "Ada perubahan di luar data yang dikenal. File tidak disimpan."
+msgstr "There are changes outside the known data. The file was not saved."
+
+#: moo2_save.py
+msgid "Susunan planet tidak konsisten. File tidak disimpan."
+msgstr "The planet layout is not consistent. The file was not saved."
+
+#: moo2_save.py
+msgid "File ini sudah berubah sejak dibuka."
+msgstr "This file has changed since it was opened."
+
+#: moo2_save.py
+msgid "Backup gagal diverifikasi. File save tidak diubah."
+msgstr "The backup could not be verified. The save file was not changed."
+
+#: planet_tabs.py
+msgid "Kekayaan khusus"
+msgstr "Special"
+
+#: planet_tabs.py
+msgid "Data planet"
+msgstr "Planet data"
+
+#: planet_tabs.py
+msgid "Planet"
+msgstr "Planet"
+
+#: planet_tabs.py
+msgid "Hanya milik pemain ini"
+msgstr "Only this player's"
+
+#: planet_tabs.py
+msgid "Pemilik"
+msgstr "Owner"
+
+#: planet_tabs.py
+msgid "Tipe hanya bisa diganti kalau belum ada koloni atau outpost. Asteroid dan gas giant harus dijadikan Planet dulu sebelum data lainnya bisa diubah."
+msgstr "The type can only be changed while there is no colony or outpost. Asteroids and gas giants must be turned into a Planet before their other data can be changed."
+
+#: planet_tabs.py
+msgid "Natives, Splinter colony, dan Ancient artifacts baru menjadi event kalau kekayaan yang sama juga dipilih di tab Sistem. Space debris, Pirate cache, dan Lost hero hanya ada di tab Sistem."
+msgstr "Natives, Splinter colony and Ancient artifacts only become an event when the same special is also chosen in the System tab. Space debris, Pirate cache and Lost hero only exist in the System tab."
+
+#: planet_tabs.py world_tabs.py
+msgid "Sistem"
+msgstr "System"
+
+#: planet_tabs.py
+msgid "Hanya yang ada koloni pemain ini"
+msgstr "Only with colonies of this player"
+
+#: planet_tabs.py
+msgid "Bintang"
+msgstr "Star"
+
+#: planet_tabs.py
+msgid "Pemilik koloni"
+msgstr "Colony owners"
+
+#: planet_tabs.py
+msgid "Sudah dikunjungi oleh"
+msgstr "Already visited by"
+
+#: planet_tabs.py
+msgid "Event berjalan saat sistem dikunjungi pertama kali, jadi hilangkan centang pemain yang ingin mengalaminya. Natives, Splinter colony, Artifacts, Gold, dan Gem juga harus ada di salah satu planetnya."
+msgstr "Events happen when a system is visited for the first time, so clear the tick of every player who should get them. Natives, Splinter colony, Artifacts, Gold and Gem must also be on one of its planets."
+
+#: planet_tabs.py
+msgid "Data sistem"
+msgstr "System data"
+
+#: planet_tabs.py
+msgid "Worm hole ke"
+msgstr "Worm hole to"
+
+#: planet_tabs.py
+msgid "Hero"
+msgstr "Hero"
+
+#: planet_tabs.py
+msgid "Hadiah Ancient artifacts sudah diambil"
+msgstr "Ancient artifacts gift already taken"
+
+#: planet_tabs.py
+msgid "Di dalam nebula (shield kapal mati)"
+msgstr "Inside a nebula (ship shields are off)"
+
+#: planet_tabs.py
+msgid "Orbit, dari yang terdekat ke bintang"
+msgstr "Orbits, from the closest to the star"
+
+#: planet_tabs.py
+msgid "Tambah planet"
+msgstr "Add planet"
+
+#: planet_tabs.py
+msgid "Hapus planet"
+msgstr "Delete planet"
+
+#: planet_tabs.py
+msgid "Pindah ke dalam"
+msgstr "Move inwards"
+
+#: planet_tabs.py
+msgid "Pindah ke luar"
+msgstr "Move outwards"
+
+#: planet_tabs.py
+msgid "Edit planet"
+msgstr "Edit planet"
+
+#: planet_tabs.py
+msgid "Edit koloni"
+msgstr "Edit colony"
+
+#: planet_tabs.py
+#, python-brace-format
+msgid "Sistem: {error}"
+msgstr "System: {error}"
+
+#: planet_tabs.py
+msgid "Hero (kosong!)"
+msgstr "Hero (empty!)"
+
+#: planet_tabs.py
+msgid "koloni"
+msgstr "colony"
+
+#: planet_tabs.py
+msgid "kapal"
+msgstr "ship"
+
+#: planet_tabs.py
+msgid "(belum ada, pilih satu)"
+msgstr "(none yet, choose one)"
+
+#: planet_tabs.py
+msgid "(kosong)"
+msgstr "(empty)"
+
+#: widgets.py
+msgid "Isi dengan angka bulat"
+msgstr "Enter a whole number"
+
+#: world_tabs.py
+msgid "Ctrl+klik atau Shift+klik untuk memilih beberapa sekaligus, Ctrl+A untuk semua."
+msgstr "Ctrl+click or Shift+click to select several at once, Ctrl+A for all."
+
+#: world_tabs.py
+#, python-brace-format
+msgid "{count} {kind} dipilih"
+msgstr "{count} selected"
+
+#: world_tabs.py
+msgid "Tidak diubah."
+msgstr "Not changed."
+
+#: world_tabs.py
+#, python-brace-format
+msgid " dan {count} lagi"
+msgstr " and {count} more"
+
+#: world_tabs.py
+msgid "Penduduk"
+msgstr "Population"
+
+#: world_tabs.py
+msgid "Petani/Pekerja/Ilmuwan"
+msgstr "Farmers/Workers/Scientists"
+
+#: world_tabs.py
+msgid "Petani"
+msgstr "Farmers"
+
+#: world_tabs.py
+msgid "Pekerja"
+msgstr "Workers"
+
+#: world_tabs.py
+msgid "Ilmuwan"
+msgstr "Scientists"
+
+#: world_tabs.py
+msgid "Bangunan"
+msgstr "Buildings"
+
+#: world_tabs.py
+msgid "Star Base, Battlestation, dan Star Fortress saling menggantikan. Begitu juga ketiga perisai planet dan ketiga pengolah polusi. Mencentang Capitol memindahkan ibu kota ke koloni itu."
+msgstr "Star Base, Battlestation and Star Fortress replace each other. So do the three planetary shields and the three pollution processors. Ticking Capitol moves the capital to that colony."
+
+#: world_tabs.py
+msgid "outpost"
+msgstr "outpost"
+
+#: world_tabs.py
+msgid "Pilih satu koloni untuk mengubah penduduk."
+msgstr "Select a single colony to change its population."
+
+#: world_tabs.py
+#, python-brace-format
+msgid "Total {count}, maksimal {limit}"
+msgstr "Total {count}, at most {limit}"
+
+#: world_tabs.py
+msgid "Capitol hanya bisa ada di satu koloni. Pilih satu koloni saja."
+msgstr "There can be only one Capitol. Select a single colony."
+
+#: world_tabs.py
+msgid "Senjata"
+msgstr "Weapons"
+
+#: world_tabs.py
+msgid "Jenis"
+msgstr "Type"
+
+#: world_tabs.py
+msgid "Arah"
+msgstr "Arc"
+
+#: world_tabs.py
+msgid "Amunisi"
+msgstr "Ammo"
+
+#: world_tabs.py
+msgid "Modifikasi"
+msgstr "Modifications"
+
+#: world_tabs.py
+msgid "Ruang"
+msgstr "Space"
+
+#: world_tabs.py
+msgid "Perangkat khusus"
+msgstr "Special systems"
+
+#: world_tabs.py
+#, python-brace-format
+msgid " (termasuk Battle Pods {space})"
+msgstr " (including Battle Pods {space})"
+
+#: world_tabs.py
+#, python-brace-format
+msgid "sisa {space}"
+msgstr "{space} left"
+
+#: world_tabs.py
+#, python-brace-format
+msgid "kelebihan {space}"
+msgstr "{space} over"
+
+#: world_tabs.py
+#, python-brace-format
+msgid "Ruang {total}{pods}: terpakai {used} (shield {shield}, perangkat {devices}, senjata {weapons}), {left}"
+msgstr "Space {total}{pods}: {used} used (shield {shield}, systems {devices}, weapons {weapons}), {left}"
+
+#: world_tabs.py
+msgid "Senjata hanya bisa diubah untuk pilihan yang senjatanya sama."
+msgstr "Weapons can only be changed for a selection with the same weapons."
+
+#: world_tabs.py
+msgid "Khusus"
+msgstr "Special"
+
+#: world_tabs.py
+msgid "Lokasi"
+msgstr "Location"
+
+#: world_tabs.py
+msgid "Pilih kapal dengan desain sama"
+msgstr "Select ships with the same design"
+
+#: world_tabs.py
+msgid "Perbaiki kerusakan"
+msgstr "Repair damage"
+
+#: world_tabs.py
+msgid "Rancangan"
+msgstr "Design"
+
+#: world_tabs.py
+msgid "Biaya"
+msgstr "Cost"
+
+#: world_tabs.py
+msgid "Sarankan isi rancangan"
+msgstr "Suggest a design"
+
+#: world_tabs.py
+msgid "Kembalikan seperti semula"
+msgstr "Restore original"
+
+#: world_tabs.py
+msgid "Berlaku untuk kapal yang dipesan sesudahnya. Biaya dihitung otomatis."
+msgstr "Applies to ships ordered afterwards. The cost is calculated automatically."
+
+#: world_tabs.py
+#, python-brace-format
+msgid "Nama rancangan: {error}"
+msgstr "Design name: {error}"

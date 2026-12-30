@@ -1,0 +1,9 @@
+* text=auto
+
+*.bat text eol=crlf
+*.po text eol=lf
+*.pot text eol=lf
+
+*.GAM binary
+*.mo binary
+*.png binary
