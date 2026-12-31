@@ -469,6 +469,80 @@ class WorldTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.save.move_planet(hadar, 4, 5)
 
+    def leave_a_record_behind(self, planet):
+        """Pindahkan planet ke catatan baru, seperti yang dilakukan game saat membuat peta."""
+        data, index = self.save.data, m.planet_records(self.save.data)
+        copy = m.Planet(data, index)
+        data[copy.base:copy.base + copy.SIZE] = data[planet.base:planet.base + planet.SIZE]
+        m.Star(data, planet.star).set_orbit(planet.orbit, index)
+        data[m.PLANET_COUNT] = index + 1
+        self.path.write_bytes(data)
+        self.save = m.Save(self.path)
+        return index
+
+    def test_planet_records_left_behind_by_the_game(self):
+        empty = [p for p in self.save.planets if not p.colony and p.special != m.ORION]
+        old = next(p.index for p in empty if 0 < p.index < 100)
+        new = self.leave_a_record_behind(m.Planet(self.save.data, old))
+        self.assertNotIn(old, [p.index for p in self.save.planets])
+        left = bytes(self.save.data[m.Planet(self.save.data, old).base:][:m.PLANET_SIZE])
+
+        hadar = self.star("Hadar")
+        self.save.move_planet(hadar, 1, 2)
+        self.assertEqual(self.save._u16(m.PLANET_COUNT), new + 1)
+        before, count = self.relations(), len(self.save.planets)
+        added = self.save.add_planet(self.star("Sol"), 0)
+        self.assertEqual(added.index, new + 1)
+        self.save.save()
+        self.save = m.Save(self.path)
+        self.assertEqual((self.relations(), len(self.save.planets)), (before, count + 1))
+        self.assertEqual(bytes(self.save.data[m.Planet(self.save.data, old).base:][:m.PLANET_SIZE]),
+                         left)
+        self.assertEqual(self.save._u16(m.PLANET_COUNT), new + 2)
+
+    def test_a_leftover_at_the_end_never_returns_to_an_orbit(self):
+        empty = [p for p in self.save.planets if not p.colony and p.special != m.ORION]
+        chosen, other = [p for p in empty if 0 < p.index < 100][:2]
+        name, star, orbit = chosen.name, chosen.star, chosen.orbit
+        new = self.leave_a_record_behind(chosen)
+        # Tukar isinya supaya catatan yang tersisa justru yang terakhir
+        data = self.save.data
+        m.Star(data, star).set_orbit(orbit, chosen.index)
+        self.path.write_bytes(data)
+        self.save = m.Save(self.path)
+        before, names = self.relations(), {p.name for p in self.save.planets}
+        self.assertEqual(m.planet_records(self.save.data), new + 1)
+        gone = m.Planet(self.save.data, other.index)
+        self.save.remove_planet(gone)
+        self.save.save()
+        self.save = m.Save(self.path)
+        self.assertEqual(self.relations(), before)
+        self.assertEqual(len(self.save.planets), len(names) - 1)
+        self.assertEqual(m.Star(self.save.data, star).orbits[orbit], chosen.index)
+        self.assertIn(name, [p.name for p in self.save.planets])
+        self.assertEqual(self.save._u16(m.PLANET_COUNT), new)
+
+    def test_every_planet_setting_can_be_saved_on_its_own(self):
+        for field, value in (("size", 4), ("size", 0), ("climate", 9), ("minerals", 4),
+                             ("gravity", 2), ("special", 0), ("soil_enriched", True)):
+            with self.subTest(field, value=value):
+                changed = 0
+                for planet in self.save.planets:
+                    if planet.kind == 3 and getattr(planet, field) != value:
+                        try:
+                            setattr(planet, field, value)
+                            changed += 1
+                        except ValueError:
+                            pass
+                self.assertGreater(changed, 0)
+                self.save.save()
+
+    def test_a_planet_move_that_cannot_be_saved_is_refused_at_once(self):
+        colony = self.colony("Sol 3")
+        m.Planet(self.save.data, colony.planet.index).put("h", m.N_COLONY, -1)
+        with self.assertRaises(ValueError):
+            self.save.move_planet(self.star("Hadar"), 1, 2)
+
     def test_maps(self):
         for name, expected in (("late", ("Huge", (1518, 1200), (1182, 77))),
                                ("specials", ("Small", (506, 400), (179, 364))),

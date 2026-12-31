@@ -788,7 +788,7 @@ msgid "Orbit ini kosong"
 msgstr ""
 
 #: moo2_save.py
-msgid "Nomor planet di save ini tidak berurutan, jadi planet tidak bisa ditambah atau dihapus"
+msgid "Susunan planet di save ini tidak dikenal, jadi planet tidak bisa ditambah, dihapus, atau dipindah"
 msgstr ""
 
 #: moo2_save.py

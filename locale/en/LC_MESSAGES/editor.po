@@ -791,8 +791,8 @@ msgid "Orbit ini kosong"
 msgstr "This orbit is empty"
 
 #: moo2_save.py
-msgid "Nomor planet di save ini tidak berurutan, jadi planet tidak bisa ditambah atau dihapus"
-msgstr "The planet numbers in this save are not in order, so planets cannot be added or deleted"
+msgid "Susunan planet di save ini tidak dikenal, jadi planet tidak bisa ditambah, dihapus, atau dipindah"
+msgstr "The planet layout in this save is not recognized, so planets cannot be added, deleted or moved"
 
 #: moo2_save.py
 #, python-brace-format

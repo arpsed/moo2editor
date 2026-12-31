@@ -392,6 +392,18 @@ def map_size(data):
     return struct.unpack_from("<HH", data, GALAXY + G_SIZE)
 
 
+def planet_records(data):
+    """Banyaknya catatan planet di file, termasuk yang tidak ada di orbit mana pun.
+
+    Saat membuat peta, game kadang mengganti planet sebuah sistem dengan catatan baru dan
+    membiarkan catatan lamanya. Sebaliknya, planet tambahan dari editor lain bisa berada
+    di luar jumlah yang tertulis di file.
+    """
+    stars = (Star(data, i) for i in range(struct.unpack_from("<H", data, STAR_COUNT)[0]))
+    used = [planet for star in stars for planet in star.orbits]
+    return max(struct.unpack_from("<H", data, PLANET_COUNT)[0], max(used, default=-1) + 1)
+
+
 def blocked_lanes(data):
     """Pasangan bintang yang jalurnya melewati kotak di sekitar black hole.
 
@@ -1358,7 +1370,7 @@ class Save:
             raise ValueError(tr("Black hole tidak bisa punya planet"))
         if star.orbits[orbit] >= 0:
             raise ValueError(tr("Orbit ini sudah terisi"))
-        index = len(self.planets)
+        index = planet_records(self.data)
         if index >= NEW_PLANET_LIMIT:
             raise ValueError(tr("Jumlah planet sudah mencapai batas {limit}",
                                 limit=NEW_PLANET_LIMIT))
@@ -1370,11 +1382,11 @@ class Save:
         planet.put("h", N_COLONY, -1)
         star.set_orbit(orbit, index)
         self._origins[index] = None
-        self._planets_moved(star)
+        self._planets_moved(star, index + 1)
         return planet
 
     def remove_planet(self, planet):
-        """Hapus planet kosong. Planet bernomor terakhir mengisi tempatnya."""
+        """Hapus planet kosong. Catatan planet yang terakhir mengisi tempatnya."""
         self._require_sound_planets()
         if planet.colony:
             raise ValueError(tr("{planet} masih punya koloni atau outpost", planet=planet.name))
@@ -1384,7 +1396,7 @@ class Save:
         if planet.index and any(self._u16(at) == planet.index for at in self._planet_words()):
             raise ValueError(tr("{planet} masih menjadi ibu kota atau tujuan kapal koloni",
                                 planet=planet.name))
-        star, hole, last = Star(self.data, planet.star), planet.index, len(self.planets) - 1
+        star, hole, last = Star(self.data, planet.star), planet.index, planet_records(self.data) - 1
         star.set_orbit(planet.orbit, -1)
         star.planet_special_changed(planet.special)
         moved = Planet(self.data, last)
@@ -1399,21 +1411,26 @@ class Save:
                 moved.colony.put("h", C_PLANET, hole)
             planet.data[planet.base:planet.base + PLANET_SIZE] = \
                 moved.data[moved.base:moved.base + PLANET_SIZE]
-            Star(self.data, planet.star).set_orbit(planet.orbit, hole)
+            if last in self._origins:  # catatan sisa tidak punya tempat di orbit
+                Star(self.data, planet.star).set_orbit(planet.orbit, hole)
         self.data[moved.base:moved.base + PLANET_SIZE] = bytes(PLANET_SIZE)
-        self._origins[hole] = self._origins[last]
-        del self._origins[last]
-        self._planets_moved(star)
+        if last in self._origins:
+            self._origins[hole] = self._origins[last]
+            del self._origins[last]
+        else:
+            del self._origins[hole]
+        self._planets_moved(star, last)
 
     def move_planet(self, star, orbit, target):
         """Pindahkan planet ke orbit lain. Kalau orbit itu terisi, keduanya bertukar."""
+        self._require_sound_planets()
         _check(tr("Orbit"), target + 1, 1, MAX_ORBITS)
         first, second = star.orbits[orbit], star.orbits[target]
         if first < 0:
             raise ValueError(tr("Orbit ini kosong"))
         star.set_orbit(orbit, second)
         star.set_orbit(target, first)
-        self._planets_moved(star)
+        self._planets_moved(star, planet_records(self.data))
 
     def _planet_words(self):
         """Letak nomor planet 2 byte di luar bintang dan koloni."""
@@ -1436,9 +1453,8 @@ class Save:
     def _rearranged(self):
         return any(star.orbits != Star(self.original, star.index).orbits for star in self.stars)
 
-    def _planets_moved(self, star):
+    def _planets_moved(self, star, count):
         self._list_planets()
-        count = len(self.planets)
         if not self._rearranged:
             count = struct.unpack_from("<H", self.original, PLANET_COUNT)[0]
         struct.pack_into("<H", self.data, PLANET_COUNT, count)
@@ -1454,16 +1470,18 @@ class Save:
         found = [(planet, star, orbit) for star in self.stars
                  for orbit, planet in enumerate(star.orbits) if planet >= 0]
         planets = [Planet(self.data, index) for index, *_ in found]
-        return (sorted(index for index, *_ in found) == list(range(len(found)))
-                and self._u16(PLANET_COUNT) <= len(found)
+        used = {index for index, *_ in found}
+        leftovers = set(range(planet_records(self.data))) - used
+        return (len(used) == len(found) and max(used, default=0) < MAX_PLANETS
+                and all(Planet(self.data, index).colony_index < 0 for index in leftovers)
                 and all((planet.star, planet.orbit) == (star.index, orbit)
                         for planet, (_, star, orbit) in zip(planets, found))
                 and all(colony.planet.colony_index == colony.index for colony in self.colonies))
 
     def _require_sound_planets(self):
         if not self._planets_sound:
-            raise ValueError(tr("Nomor planet di save ini tidak berurutan, jadi planet tidak "
-                             "bisa ditambah atau dihapus"))
+            raise ValueError(tr("Susunan planet di save ini tidak dikenal, jadi planet tidak "
+                                "bisa ditambah, dihapus, atau dipindah"))
 
     def recruit(self, leader, player):
         """Jadikan leader sebagai pegawai pemain dengan status menganggur."""
@@ -1585,7 +1603,8 @@ class Save:
                 allowed.update(range(leader.base + offset, leader.base + offset + size))
         for planet in self.planets:
             allowed.update(planet.base + i for i in (
-                N_KIND, N_SIZE, N_GRAVITY, N_CLIMATE, N_MINERALS, N_FOOD, N_SPECIAL, N_FLAGS))
+                N_KIND, N_SIZE, N_GRAVITY, N_CLIMATE, N_MINERALS, N_FOOD, N_FARMS, N_SPECIAL,
+                N_FLAGS))
         for star in self.stars:
             allowed.update(star.base + offset for offset in STAR_BUILDINGS.values())
             for offset, size in (S_NAME, (S_X, 5), (S_COLOR, 1), S_BLOCKED, (S_SPECIAL, 2),
@@ -1614,8 +1633,7 @@ class Save:
     def _planet_offsets(self):
         """Semua tempat yang ikut berubah saat planet ditambah, dihapus, atau dipindah."""
         yield from (PLANET_COUNT, PLANET_COUNT + 1)
-        most = max(len(self.planets), sum(len(Star(self.original, star.index).planets)
-                                          for star in self.stars))
+        most = max(planet_records(self.data), planet_records(self.original))
         yield from range(PLANETS, PLANETS + PLANET_SIZE * most)
         for star in self.stars:
             yield from range(star.base + S_PLANETS, star.base + S_PLANETS + 2 * MAX_ORBITS)
