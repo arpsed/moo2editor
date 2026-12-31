@@ -15,7 +15,7 @@ Tkinter. It needs nothing besides Python itself.
 
 | Tab | Contents |
 | --- | --- |
-| Map | All systems with their color and size, and worm holes; point at a system to see its name, click it to edit it |
+| Map | All systems with their color and size, and worm holes; a skull marks monsters, the Guardian at Orion, or Antaran ships; point at a system to see its name and the monsters there, click it to edit it |
 | Player | Money, freighters, research progress, tax rate, race traits |
 | Technology | Add technologies |
 | Leader | Experience, skills, recruiting |

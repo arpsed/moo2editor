@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 import moo2_save as m
-from map_tab import MARGIN, REACH, STAR_FILLS, STAR_RADII, Layout
+from map_tab import MARGIN, REACH, STAR_FILLS, STAR_RADII, Layout, caption
 
 SAVES = sorted((Path(__file__).resolve().parent / "test_data").glob("*.GAM"))
 
@@ -39,6 +39,13 @@ class LayoutTests(unittest.TestCase):
     def test_every_color_and_size_can_be_drawn(self):
         self.assertEqual(len(STAR_FILLS), len(m.STAR_COLORS))
         self.assertEqual(len(STAR_RADII), len(m.STAR_SIZES))
+
+    def test_caption_names_the_monsters(self):
+        star = m.Save(SAVES[0]).stars[0]
+        self.assertEqual(caption(star, None), "Orion")
+        self.assertEqual(caption(star, ["Guardian"]), "Orion (Guardian)")
+        self.assertEqual(caption(star, ["Raider", "Marauder", "Raider"]),
+                         "Orion (Raider \N{MULTIPLICATION SIGN}2, Marauder)")
 
 
 if __name__ == "__main__":

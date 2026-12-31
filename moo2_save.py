@@ -1314,6 +1314,18 @@ class Save:
         designs = (Design(self.data, i) for i in range(DESIGN_SLOTS * len(self.players)))
         self.designs = [design for design in designs if design.is_editable]
 
+    def monsters(self):
+        """{nomor bintang: nama kapal bukan milik pemain yang ada di sana}.
+
+        Isinya monster, Guardian di Orion, dan kapal Antaran.
+        """
+        result = {}
+        for ship in (Ship(self.data, i) for i in range(self._u16(SHIP_COUNT))):
+            star = ship.get("h", H_STAR)  # -1 kalau hancur, 500 ke atas kalau sedang terbang
+            if ship.owner >= MAX_PLAYERS and 0 <= star < len(self.stars):
+                result.setdefault(star, []).append(ship.name)
+        return result
+
     @staticmethod
     def _validate(raw):
         if len(raw) < MIN_FILE_SIZE:

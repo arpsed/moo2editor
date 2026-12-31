@@ -32,7 +32,7 @@ msgid "Peta"
 msgstr ""
 
 #: map_tab.py
-msgid "Klik sebuah sistem untuk mengeditnya. Garis putus-putus adalah worm hole. Lingkaran menandai sistem yang terpilih di tab Sistem."
+msgid "Klik sebuah sistem untuk mengeditnya. Garis putus-putus adalah worm hole. Lingkaran menandai sistem yang terpilih di tab Sistem. Tengkorak menandai monster, Guardian di Orion, atau kapal Antaran."
 msgstr ""
 
 #: moo2_editor.py

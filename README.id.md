@@ -15,7 +15,7 @@ Tkinter. Tidak ada yang perlu dipasang selain Python.
 
 | Tab | Isi |
 | --- | --- |
-| Peta | Semua sistem dengan warna dan ukurannya, serta worm hole; tunjuk sebuah sistem untuk melihat namanya, klik untuk mengeditnya |
+| Peta | Semua sistem dengan warna dan ukurannya, serta worm hole; tengkorak menandai monster, Guardian di Orion, atau kapal Antaran; tunjuk sebuah sistem untuk melihat namanya dan monster di sana, klik untuk mengeditnya |
 | Pemain | Uang, freighter, progres riset, tarif pajak, sifat ras |
 | Teknologi | Menambah teknologi |
 | Leader | Experience, skill, perekrutan |

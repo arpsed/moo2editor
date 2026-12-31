@@ -2,6 +2,7 @@
 
 import math
 import tkinter as tk
+from collections import Counter
 from tkinter import ttk
 
 import moo2_save as m
@@ -13,6 +14,9 @@ LANE, ACTIVE_LANE = "#8c8c96", "#7fe3ff"
 # Urutannya sama dengan m.STAR_COLORS; yang terakhir untuk black hole
 STAR_FILLS = ("#5c8dff", "#ffffff", "#ffe23c", "#ff9a2e", "#ff4538", "#b07a4c", "#5c5c66")
 STAR_RADII = (10, 8, 6)  # piksel, urutannya sama dengan m.STAR_SIZES
+# Tanda monster dari beberapa oval: kepala, rahang, dan kedua mata
+SKULL = ((-6, -6, 6, 4, "#ff5cf0"), (-3, 0, 3, 7, "#ff5cf0"),
+         (-4, -2, -1, 1, BACKGROUND), (1, -2, 4, 1, BACKGROUND))
 GRID_STEP = 60  # satuan posisi di file save
 MARGIN = 14  # piksel di sekeliling peta
 REACH = 14  # jarak terjauh kursor dari bintang, dalam piksel
@@ -36,6 +40,15 @@ class Layout:
         return star if star and distance(star) <= REACH else None
 
 
+def caption(star, monsters):
+    """Nama sistem beserta monster di sana, misalnya 'Udara (Dragon)'."""
+    if not monsters:
+        return star.name
+    names = (name if count == 1 else f"{name} \N{MULTIPLICATION SIGN}{count}"
+             for name, count in Counter(monsters).items())
+    return f"{star.name} ({', '.join(names)})"
+
+
 class MapTab(ttk.Frame):
     title = N_("Peta")
     errors = ()
@@ -45,9 +58,11 @@ class MapTab(ttk.Frame):
         self.app = app
         self.layout = None
         self.hovered = None
+        self.monsters = {}
         ttk.Label(self, foreground=HINT_COLOR,
                   text=tr("Klik sebuah sistem untuk mengeditnya. Garis putus-putus adalah worm "
-                          "hole. Lingkaran menandai sistem yang terpilih di tab Sistem.")
+                          "hole. Lingkaran menandai sistem yang terpilih di tab Sistem. Tengkorak "
+                          "menandai monster, Guardian di Orion, atau kapal Antaran.")
                   ).pack(anchor="w", pady=(0, 8))
         self.canvas = tk.Canvas(self, background=BACKGROUND, highlightthickness=0)
         self.canvas.pack(fill="both", expand=True)
@@ -68,11 +83,14 @@ class MapTab(ttk.Frame):
         self.layout = Layout(galaxy, area)
         self._draw_grid(*galaxy)
         stars = self.app.save.stars
+        self.monsters = self.app.save.monsters()
         for star in stars:
             if star.wormhole > star.index:  # tercatat di kedua ujung, cukup digambar sekali
                 self._draw_lane(star, stars[star.wormhole], LANE)
         for star in stars:
             self._draw_star(star)
+            if star.index in self.monsters:
+                self._draw_monster(star)
         for star in self.app.record_tab("Sistem").selected:
             self._draw_ring(star)
 
@@ -103,6 +121,15 @@ class MapTab(ttk.Frame):
             points += [x + length * math.cos(angle), y + length * math.sin(angle)]
         self.canvas.create_polygon(points, fill=fill, outline=fill)
 
+    def _draw_monster(self, star):
+        """Tengkorak di kiri atas bintang, supaya tidak tertutup nama sistem."""
+        x, y = self.layout.place(star.position)
+        gap = STAR_RADII[star.size] * 0.5 + 7
+        x, y = round(x - gap), round(y - gap)
+        for left, top, right, bottom, fill in SKULL:
+            self.canvas.create_oval(x + left, y + top, x + right, y + bottom, fill=fill,
+                                    outline=fill)
+
     def _draw_ring(self, star):
         x, y = self.layout.place(star.position)
         radius = STAR_RADII[star.size] + 5
@@ -113,7 +140,8 @@ class MapTab(ttk.Frame):
         """Nama di sebelah kanan bintang, atau di kiri kalau tidak muat."""
         x, y = self.layout.place(star.position)
         gap = STAR_RADII[star.size] + 9
-        label = self.canvas.create_text(x + gap, y, text=star.name, anchor="w", fill="#ffffff",
+        text = caption(star, self.monsters.get(star.index))
+        label = self.canvas.create_text(x + gap, y, text=text, anchor="w", fill="#ffffff",
                                         font=("Segoe UI", 10, "bold"), tags="hover")
         if self.canvas.bbox(label)[2] > self.canvas.winfo_width() - 4:
             self.canvas.itemconfigure(label, anchor="e")

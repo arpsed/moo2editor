@@ -642,6 +642,20 @@ class WorldTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.star("Mensa").wormhole = self.star("Sol").index
 
+    def test_monsters_are_the_ships_no_player_owns(self):
+        found = {}
+        for name in ("early", "cluster", "specials", "late"):
+            save = m.Save(SAMPLES / f"{name}.GAM")
+            found[name] = {save.stars[star].name: names
+                           for star, names in save.monsters().items()}
+        self.assertEqual(found, {
+            "early": {"Orion": ["Guardian"], "Hadar": ["Hydra"], "Zib": ["Crystal"],
+                      "Menita": ["Dragon"]},
+            "cluster": {"Orion": ["Guardian"], "Lyae": ["Crystal"], "Goi": ["Dragon"],
+                        "Phobeus": ["Dragon"]},
+            "specials": {"Orion": ["Guardian"]},
+            "late": {}})  # semuanya sudah dikalahkan
+
     def test_moving_a_star_takes_its_ships_along(self):
         ships = [m.Ship(self.save.data, i) for i in range(self.save._u16(m.SHIP_COUNT))]
         ships = [ship for ship in ships if ship.get("B", m.H_STATUS) != 5]  # kapal hancur
