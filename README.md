@@ -21,7 +21,7 @@ Tkinter. It needs nothing besides Python itself.
 | Leader | Experience, skills, recruiting |
 | Colony | Population and jobs, buildings (including Capitol, Dimensional Portal and Soil Enrichment) |
 | Planet | Type, size, climate, minerals, gravity, special |
-| System | Name, position, star size and color, special, Lost hero, worm hole, nebula, visitors; add, delete and move planets |
+| System | Name, position, star size and color, special, Lost hero, worm hole, nebula, visitors; add planets (filled at random with the odds of the game), delete and move them |
 | Design | Ship designs, with space and cost calculated, and suggested designs based on your technology |
 | Ship | Crew, shield, armor, computer, drive, weapons with modifications, special systems, damage |
 
@@ -104,6 +104,7 @@ python -m unittest
 | --- | --- |
 | `moo2_save.py` | Reads, checks and writes the save format |
 | `ship_rules.py`, `design_advisor.py` | Ship space and cost, suggested designs |
+| `planet_rules.py` | Random contents of new planets |
 | `moo2_editor.py`, `planet_tabs.py`, `map_tab.py`, `world_tabs.py`, `widgets.py` | The window |
 | `i18n.py`, `translations.py`, `locale/` | Languages |
 | `test_data/` | Save files used by the tests |

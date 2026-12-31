@@ -5,6 +5,7 @@ from tkinter import ttk
 
 import moo2_save as m
 from i18n import N_, tr
+from planet_rules import randomize
 from widgets import (HINT_COLOR, CheckGrid, ChoiceField, NumberField, TextField,
                      make_list)
 from world_tabs import RecordTab, numbered
@@ -307,7 +308,7 @@ class SystemTab(FilteredTab):
         self.apply(lambda star: star.set_visited(player, visited))
 
     def _add(self):
-        self.apply(lambda star: self.app.save.add_planet(star, self.orbit))
+        self.apply(lambda star: randomize(self.app.save.add_planet(star, self.orbit)))
 
     def _remove(self):
         self.apply(lambda star: self.app.save.remove_planet(self.planet))

@@ -21,7 +21,7 @@ Tkinter. Tidak ada yang perlu dipasang selain Python.
 | Leader | Experience, skill, perekrutan |
 | Koloni | Penduduk dan pekerjaannya, bangunan (termasuk Capitol, Dimensional Portal, dan Soil Enrichment) |
 | Planet | Tipe, ukuran, iklim, mineral, gravitasi, kekayaan khusus |
-| Sistem | Nama, posisi, ukuran dan warna bintang, kekayaan khusus, Lost hero, worm hole, nebula, pengunjung; tambah, hapus, dan pindah planet |
+| Sistem | Nama, posisi, ukuran dan warna bintang, kekayaan khusus, Lost hero, worm hole, nebula, pengunjung; tambah planet (isinya diacak dengan peluang seperti di game), hapus, dan pindah planet |
 | Rancangan | Rancangan kapal, lengkap dengan hitungan ruang dan biaya, serta saran rancangan sesuai teknologi |
 | Kapal | Kru, shield, armor, computer, mesin, senjata dan modifikasinya, perangkat khusus, kerusakan |
 
@@ -103,6 +103,7 @@ python -m unittest
 | --- | --- |
 | `moo2_save.py` | Membaca, memeriksa, dan menulis format save |
 | `ship_rules.py`, `design_advisor.py` | Ruang dan biaya kapal, saran rancangan |
+| `planet_rules.py` | Isi acak planet baru |
 | `moo2_editor.py`, `planet_tabs.py`, `map_tab.py`, `world_tabs.py`, `widgets.py` | Jendela program |
 | `i18n.py`, `translations.py`, `locale/` | Bahasa |
 | `test_data/` | File save untuk tes |
