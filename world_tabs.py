@@ -6,7 +6,7 @@ from tkinter import messagebox, ttk
 import moo2_save as m
 from design_advisor import STYLES, best_shield, suggest
 from i18n import N_, tr
-from ship_rules import refresh_design, ship_space
+from ship_rules import NEWEST_WEAPONS, refresh_design, ship_space
 from widgets import (ERROR_COLOR, HINT_COLOR, CheckGrid, ChoiceField, NumberField, TextField,
                      make_list)
 
@@ -222,7 +222,7 @@ class FittingTab(RecordTab):
         self.specials.pack(anchor="w")
 
     def _make_slot(self, slot):
-        kinds = [0, *sorted(m.INSTALLABLE, key=m.WEAPONS.__getitem__)]
+        kinds = (0, *NEWEST_WEAPONS)
         choices = (("kind", {i: m.WEAPONS[i] for i in kinds}, 20),
                    ("count", {i: str(i) for i in range(1, m.WEAPON_COUNT_MAX + 1)}, 5),
                    ("arc", {i: tr(text) for i, text in m.ARCS.items()}, 13),

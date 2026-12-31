@@ -15,8 +15,8 @@ from pathlib import Path
 
 import design_advisor as advisor
 import moo2_save as m
-from ship_rules import (WEAPONS, combat_speed, refresh_design, ship_cost, ship_space,
-                        tech_level)
+from ship_rules import (BRANCHES, NEWEST_WEAPONS, WEAPONS, combat_speed, refresh_design,
+                        ship_cost, ship_space, tech_level)
 
 SAMPLES = Path(__file__).resolve().parent / "test_data"
 
@@ -856,6 +856,17 @@ class WorldTest(unittest.TestCase):
         self.assertFalse(ship.damaged)
         self.assertFalse(self.save.dirty)
 
+
+
+class WeaponOrderTest(unittest.TestCase):
+    def test_newest_technology_comes_first(self):
+        self.assertEqual(sorted(NEWEST_WEAPONS), sorted(m.INSTALLABLE))
+        for branch in BRANCHES:
+            fields = [WEAPONS[kind][2] for kind in NEWEST_WEAPONS if WEAPONS[kind][2] in branch]
+            self.assertEqual(fields, sorted(fields, key=branch.index, reverse=True))
+        missiles = [m.WEAPONS[kind] for kind in NEWEST_WEAPONS if kind in m.MISSILES]
+        self.assertEqual(missiles, ["Zeon Missile", "Pulson Missile", "Merculite Missile",
+                                    "Nuclear Missile"])
 
 
 class AdvisorTest(unittest.TestCase):

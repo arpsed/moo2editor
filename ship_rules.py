@@ -85,6 +85,17 @@ WEAPONS = {
     38: (500, 500, 69, 2),  # Stellar Converter
     39: (30, 20, 16, 2),  # Tractor Beam
 }
+# {bidang riset: biaya riset dalam RP}, untuk bidang yang memuat senjata
+RESEARCH_COST = {
+    22: 50, 55: 50, 57: 50, 4: 80, 31: 150, 5: 250, 7: 250, 1: 400, 2: 650, 36: 650,
+    41: 900, 54: 900, 63: 900, 16: 1150, 47: 1150, 11: 2000, 13: 2000, 52: 2000, 72: 2000,
+    64: 2750, 26: 3500, 59: 3500, 17: 4500, 38: 4500, 50: 4500, 51: 4500, 39: 6000,
+    42: 6000, 40: 10000, 69: 15000,
+    0: 99999,  # teknologi Antaran tidak bisa diriset, jadi dianggap paling akhir
+}
+# Senjata yang boleh dipasang, dari teknologi paling baru ke paling lama
+NEWEST_WEAPONS = tuple(sorted(
+    m.INSTALLABLE, key=lambda kind: (-RESEARCH_COST[WEAPONS[kind][2]], kind)))
 MISSILE_SIZE = {2: 10, 5: 20, 10: 30, 15: 35, 20: 40}
 ARC_EXTRA = {2: 25, 4: 25, 16: 50}  # persen, hanya untuk beam
 MOUNT_SCALE = {m.HEAVY_MOUNT: 200, m.POINT_DEFENSE: 50}  # persen
